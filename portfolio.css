@@ -40,14 +40,14 @@ body a.primary:hover{color:#06241c;background:#acffed}
 
 body .hero{display:block;background:none;padding:56px 0}
 .hero h2,.hero p{max-width:740px}
-body :is(#projects,#services) :is(.project,.service){padding:0;min-width:0;overflow:hidden}
-:is(.project,.service)>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;list-style:none}
-:is(.project,.service)>summary::-webkit-details-marker{display:none}
-body :is(#projects,#services) :is(.project,.service) h3{margin:0;font-size:clamp(18px,2.4vw,25px)}
-:is(.project,.service)>summary::after{content:"+";font:26px/1 system-ui;color:var(--accent)}
-:is(.project,.service)[open]>summary::after{content:"−"}
-:is(.project,.service)[open]>summary{border-bottom:1px solid #304657}
-:is(.project,.service)>summary:hover{background:#152737;text-decoration:none}
+body :is(#projects,#services,#certs) :is(.project,.service,.credentials){padding:0;min-width:0;overflow:hidden}
+:is(.project,.service,.credentials)>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;list-style:none}
+:is(.project,.service,.credentials)>summary::-webkit-details-marker{display:none}
+body :is(#projects,#services,#certs) :is(.project,.service,.credentials) h3{margin:0;font-size:clamp(18px,2.4vw,25px)}
+:is(.project,.service,.credentials)>summary::after{content:"+";font:26px/1 system-ui;color:var(--accent)}
+:is(.project,.service,.credentials)[open]>summary::after{content:"−"}
+:is(.project,.service,.credentials)[open]>summary{border-bottom:1px solid #304657}
+:is(.project,.service,.credentials)>summary:hover{background:#152737;text-decoration:none}
 .project-body{padding:8px 24px 24px}
 .readbox{border:1px solid #365667;background:#102732;border-radius:12px;padding:18px;margin-block:18px}
 .readbox p{margin:6px 0 14px}
@@ -59,13 +59,18 @@ body :is(#projects,#services) :is(.project,.service) h3{margin:0;font-size:clamp
 #ocrStatus:not(:empty){margin:12px 0 0;color:#a6f1e4}
 #ocrStatus.warn{color:#ffcb84}
 #ocrStatus:empty{display:none}
-@media(max-width:600px){:is(.project,.service)>summary{padding:16px}.project-body{padding:4px 14px 18px}.readbox{padding:12px}.readbuttons>*{width:100%;text-align:center}}
+@media(max-width:600px){:is(.project,.service,.credentials)>summary{padding:16px}.project-body{padding:4px 14px 18px}.readbox{padding:12px}.readbuttons>*{width:100%;text-align:center}}
 
 body #projects .grid,body .offers{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid #35465c}
-body :is(#projects,#services) details:is(.project,.service){background:transparent;border:0;border-bottom:1px solid #35465c;border-radius:0}
-body :is(#projects,#services) :is(.project,.service)>summary{padding:17px 12px}
-body :is(#projects,#services) :is(.project,.service)>summary::after{content:"";width:10px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 8px 5px}
-body :is(#projects,#services) :is(.project,.service)[open]>summary::after{transform:rotate(225deg);margin-bottom:-5px}
-body :is(#projects,#services) :is(.project,.service):not([open])>.project-body{display:none}
-body :is(#projects,#services) .project-body>h4:first-child{font-size:20px;color:var(--accent)}
-body :is(#projects,#services) .project-body{padding-inline:12px}
+body :is(#projects,#services,#certs) details:is(.project,.service,.credentials){background:transparent;border:0;border-bottom:1px solid #35465c;border-radius:0}
+body :is(#projects,#services,#certs) :is(.project,.service,.credentials)>summary{padding:17px 12px}
+body :is(#projects,#services,#certs) :is(.project,.service,.credentials)>summary::after{content:"";width:10px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 8px 5px}
+body :is(#projects,#services,#certs) :is(.project,.service,.credentials)[open]>summary::after{transform:rotate(225deg);margin-bottom:-5px}
+body :is(#projects,#services,#certs) :is(.project,.service,.credentials):not([open])>.project-body{display:none}
+body :is(#projects,#services,#certs) .project-body>h4:first-child{font-size:20px;color:var(--accent)}
+body :is(#projects,#services,#certs) .project-body{padding-inline:12px}
+
+#certs .credentials>summary{border-top:1px solid #35465c}
+#certs summary h2{margin:0;font-size:clamp(20px,3vw,28px)}
+#certs .grid{padding:20px 0}
+#certs .tag[href]{display:inline-block;font-size:14px;letter-spacing:0;padding:6px 0}
