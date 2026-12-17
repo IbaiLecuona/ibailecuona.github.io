@@ -1,0 +1,39 @@
+body header nav,body main,body footer{max-width:1180px}
+body .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:4%;align-items:center;padding:72px 0}
+.hero h1{font-size:clamp(46px,6.1vw,76px)}
+.hero h2,section h2{line-height:1.2;text-wrap:balance}
+.hero .preview{display:grid;gap:16px;background:linear-gradient(135deg,#143644,#102131);padding:22px;border-radius:20px;box-shadow:0 24px 60px #0004;border:1px solid #33606a}
+.preview span,.preview small,.jump{color:var(--accent)}
+.preview span{font:600 13px monospace;letter-spacing:2px}
+.preview img{width:100%;border-radius:6px}
+body .actions{align-items:center;margin-top:20px}
+body .offers,.desk{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.offers article{display:flex;flex-direction:column;border-top:1px solid #365064;padding:18px 0}
+.offers p{margin:0 0 16px}
+.offers .actions{margin-top:auto;gap:18px}
+.offers h3{font-size:23px}
+body section{padding:40px 0}
+body main :is(section,article[id]){scroll-margin-top:105px;min-width:0}
+body #projects .featured{border-color:#304657}
+body #projects h3{font-size:clamp(22px,3vw,30px);line-height:1.25}
+body main .grid{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+body .cases{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.cases button{padding:7px 13px;font-size:14px}
+.cases button[aria-pressed=true]{background:#193b40;border-color:var(--accent);color:var(--accent)}
+.desk{border-block:1px solid #304657;padding:20px 0}
+.desk>div,.hero>div,.offers article{min-width:0}
+.desk label,summary{font-weight:600}
+.desk textarea{width:100%;background:#090f1a;border:1px solid #405672;color:#f0f7ff;padding:14px;resize:vertical;font:15px/1.65 Consolas,monospace;border-radius:9px;margin-top:10px}
+.desk dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:15px}
+.desk dt{color:#b4c6df}
+.desk dd{margin:0;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.desk dd:last-child,#verdict{color:var(--accent)}
+#verdict.warn{color:#ffcb84}
+button:disabled{opacity:.52;cursor:not-allowed}
+summary{cursor:pointer;padding-top:16px}
+body a:hover,summary:hover{color:#83f4db;text-decoration:underline}
+body a.primary:hover{color:#06241c;background:#acffed}
+@media(max-width:850px){body .hero,.desk{grid-template-columns:1fr;gap:24px}body .hero{padding:36px 0}.hero .preview{max-width:540px}body nav{gap:12px;padding-block:12px}body header{position:static}body main :is(section,article[id]){scroll-margin-top:10px}}
+@media(max-width:640px){body .offers,body .stats{grid-template-columns:1fr}body .stats{gap:10px}body .stats strong{display:inline;font-size:20px;margin-right:10px}body .card{padding:16px}body nav strong{display:none}body nav{gap:9px}body nav button{padding:5px 10px}.desk dl{font-size:14px}body .hero h2,body section h2{font-size:26px}body .hero p{font-size:17px}body .hero .preview{padding:12px}body .btn{font-size:15px}body main{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:640px){body nav{justify-content:space-between;gap:6px}body nav a[href="#about"]{display:none}body nav button{font-size:13px}} @media(max-width:365px){body nav a[href="#certs"]{display:none}}
