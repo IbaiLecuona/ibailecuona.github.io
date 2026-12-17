@@ -60,3 +60,12 @@ body #projects .project h3{margin:0;font-size:clamp(18px,2.4vw,25px)}
 #ocrStatus.warn{color:#ffcb84}
 #ocrStatus:empty{display:none}
 @media(max-width:600px){.project>summary{padding:16px}.project-body{padding:4px 14px 18px}.readbox{padding:12px}.readbuttons>*{width:100%;text-align:center}}
+
+body #projects .grid{gap:0;border-top:1px solid #35465c}
+body #projects details.project{background:transparent;border:0;border-bottom:1px solid #35465c;border-radius:0}
+body #projects .project>summary{padding:17px 12px}
+body #projects .project>summary::after{content:"";width:10px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 8px 5px}
+body #projects .project[open]>summary::after{transform:rotate(225deg);margin-bottom:-5px}
+body #projects .project:not([open])>.project-body{display:none}
+body #projects .project-body>h4:first-child{font-size:20px;color:var(--accent)}
+body #projects .project-body{padding-inline:12px}
