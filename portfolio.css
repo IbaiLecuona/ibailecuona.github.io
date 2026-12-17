@@ -7,9 +7,9 @@ body .hero{display:grid;grid-template-columns:1.15fr 1fr;gap:4%;align-items:cent
 .preview span{font:600 13px monospace;letter-spacing:2px}
 .preview img{width:100%;border-radius:6px}
 body .actions{align-items:center;margin-top:20px}
-body .offers,.desk{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.offers article{display:flex;flex-direction:column;border-top:1px solid #365064;padding:18px 0}
-.offers p{margin:0 0 16px}
+.desk{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+
+.offers p{margin:10px 0 18px}
 .offers .actions{margin-top:auto;gap:18px}
 .offers h3{font-size:23px}
 body section{padding:40px 0}
@@ -21,7 +21,7 @@ body .cases{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
 .cases button{padding:7px 13px;font-size:14px}
 .cases button[aria-pressed=true]{background:#193b40;border-color:var(--accent);color:var(--accent)}
 .desk{border-block:1px solid #304657;padding:20px 0}
-.desk>div,.hero>div,.offers article{min-width:0}
+.desk>div,.hero>div{min-width:0}
 .desk label,summary{font-weight:600}
 .desk textarea{width:100%;background:#090f1a;border:1px solid #405672;color:#f0f7ff;padding:14px;resize:vertical;font:15px/1.65 Consolas,monospace;border-radius:9px;margin-top:10px}
 .desk dl{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:15px}
@@ -34,20 +34,20 @@ summary{cursor:pointer;padding-top:16px}
 body a:hover,summary:hover{color:#83f4db;text-decoration:underline}
 body a.primary:hover{color:#06241c;background:#acffed}
 @media(max-width:850px){body .hero,.desk{grid-template-columns:1fr;gap:24px}body .hero{padding:36px 0}.hero .preview{max-width:540px}body nav{gap:12px;padding-block:12px}body header{position:static}body main :is(section,article[id]){scroll-margin-top:10px}}
-@media(max-width:640px){body .offers,body .stats{grid-template-columns:1fr}body .stats{gap:10px}body .stats strong{display:inline;font-size:20px;margin-right:10px}body .card{padding:16px}body nav strong{display:none}body nav{gap:9px}body nav button{padding:5px 10px}.desk dl{font-size:14px}body .hero h2,body section h2{font-size:26px}body .hero p{font-size:17px}body .hero .preview{padding:12px}body .btn{font-size:15px}body main{overflow-wrap:anywhere}}
+@media(max-width:640px){body .stats{grid-template-columns:1fr}body .stats{gap:10px}body .stats strong{display:inline;font-size:20px;margin-right:10px}body .card{padding:16px}body nav strong{display:none}body nav{gap:9px}body nav button{padding:5px 10px}.desk dl{font-size:14px}body .hero h2,body section h2{font-size:26px}body .hero p{font-size:17px}body .hero .preview{padding:12px}body .btn{font-size:15px}body main{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:640px){body nav{justify-content:space-between;gap:6px}body nav a[href="#about"]{display:none}body nav button{font-size:13px}} @media(max-width:365px){body nav a[href="#certs"]{display:none}}
 
 body .hero{display:block;background:none;padding:56px 0}
 .hero h2,.hero p{max-width:740px}
-body #projects .project{padding:0;min-width:0;overflow:hidden}
-.project>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;list-style:none}
-.project>summary::-webkit-details-marker{display:none}
-body #projects .project h3{margin:0;font-size:clamp(18px,2.4vw,25px)}
-.project>summary::after{content:"+";font:26px/1 system-ui;color:var(--accent)}
-.project[open]>summary::after{content:"−"}
-.project[open]>summary{border-bottom:1px solid #304657}
-.project>summary:hover{background:#152737;text-decoration:none}
+body :is(#projects,#services) :is(.project,.service){padding:0;min-width:0;overflow:hidden}
+:is(.project,.service)>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;list-style:none}
+:is(.project,.service)>summary::-webkit-details-marker{display:none}
+body :is(#projects,#services) :is(.project,.service) h3{margin:0;font-size:clamp(18px,2.4vw,25px)}
+:is(.project,.service)>summary::after{content:"+";font:26px/1 system-ui;color:var(--accent)}
+:is(.project,.service)[open]>summary::after{content:"−"}
+:is(.project,.service)[open]>summary{border-bottom:1px solid #304657}
+:is(.project,.service)>summary:hover{background:#152737;text-decoration:none}
 .project-body{padding:8px 24px 24px}
 .readbox{border:1px solid #365667;background:#102732;border-radius:12px;padding:18px;margin-block:18px}
 .readbox p{margin:6px 0 14px}
@@ -59,13 +59,13 @@ body #projects .project h3{margin:0;font-size:clamp(18px,2.4vw,25px)}
 #ocrStatus:not(:empty){margin:12px 0 0;color:#a6f1e4}
 #ocrStatus.warn{color:#ffcb84}
 #ocrStatus:empty{display:none}
-@media(max-width:600px){.project>summary{padding:16px}.project-body{padding:4px 14px 18px}.readbox{padding:12px}.readbuttons>*{width:100%;text-align:center}}
+@media(max-width:600px){:is(.project,.service)>summary{padding:16px}.project-body{padding:4px 14px 18px}.readbox{padding:12px}.readbuttons>*{width:100%;text-align:center}}
 
-body #projects .grid{gap:0;border-top:1px solid #35465c}
-body #projects details.project{background:transparent;border:0;border-bottom:1px solid #35465c;border-radius:0}
-body #projects .project>summary{padding:17px 12px}
-body #projects .project>summary::after{content:"";width:10px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 8px 5px}
-body #projects .project[open]>summary::after{transform:rotate(225deg);margin-bottom:-5px}
-body #projects .project:not([open])>.project-body{display:none}
-body #projects .project-body>h4:first-child{font-size:20px;color:var(--accent)}
-body #projects .project-body{padding-inline:12px}
+body #projects .grid,body .offers{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid #35465c}
+body :is(#projects,#services) details:is(.project,.service){background:transparent;border:0;border-bottom:1px solid #35465c;border-radius:0}
+body :is(#projects,#services) :is(.project,.service)>summary{padding:17px 12px}
+body :is(#projects,#services) :is(.project,.service)>summary::after{content:"";width:10px;height:10px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 8px 5px}
+body :is(#projects,#services) :is(.project,.service)[open]>summary::after{transform:rotate(225deg);margin-bottom:-5px}
+body :is(#projects,#services) :is(.project,.service):not([open])>.project-body{display:none}
+body :is(#projects,#services) .project-body>h4:first-child{font-size:20px;color:var(--accent)}
+body :is(#projects,#services) .project-body{padding-inline:12px}
