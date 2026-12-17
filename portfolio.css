@@ -37,3 +37,26 @@ body a.primary:hover{color:#06241c;background:#acffed}
 @media(max-width:640px){body .offers,body .stats{grid-template-columns:1fr}body .stats{gap:10px}body .stats strong{display:inline;font-size:20px;margin-right:10px}body .card{padding:16px}body nav strong{display:none}body nav{gap:9px}body nav button{padding:5px 10px}.desk dl{font-size:14px}body .hero h2,body section h2{font-size:26px}body .hero p{font-size:17px}body .hero .preview{padding:12px}body .btn{font-size:15px}body main{overflow-wrap:anywhere}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:640px){body nav{justify-content:space-between;gap:6px}body nav a[href="#about"]{display:none}body nav button{font-size:13px}} @media(max-width:365px){body nav a[href="#certs"]{display:none}}
+
+body .hero{display:block;background:none;padding:56px 0}
+.hero h2,.hero p{max-width:740px}
+body #projects .project{padding:0;min-width:0;overflow:hidden}
+.project>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px;list-style:none}
+.project>summary::-webkit-details-marker{display:none}
+body #projects .project h3{margin:0;font-size:clamp(18px,2.4vw,25px)}
+.project>summary::after{content:"+";font:26px/1 system-ui;color:var(--accent)}
+.project[open]>summary::after{content:"−"}
+.project[open]>summary{border-bottom:1px solid #304657}
+.project>summary:hover{background:#152737;text-decoration:none}
+.project-body{padding:8px 24px 24px}
+.readbox{border:1px solid #365667;background:#102732;border-radius:12px;padding:18px;margin-block:18px}
+.readbox p{margin:6px 0 14px}
+.readbuttons{display:flex;gap:10px;flex-wrap:wrap}
+.readbuttons label{cursor:pointer;position:relative}
+.readbuttons input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
+.readbuttons label:focus-within,summary:focus-visible{outline:2px solid #65e4cf;outline-offset:-3px}
+#recognized{white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto}
+#ocrStatus:not(:empty){margin:12px 0 0;color:#a6f1e4}
+#ocrStatus.warn{color:#ffcb84}
+#ocrStatus:empty{display:none}
+@media(max-width:600px){.project>summary{padding:16px}.project-body{padding:4px 14px 18px}.readbox{padding:12px}.readbuttons>*{width:100%;text-align:center}}
